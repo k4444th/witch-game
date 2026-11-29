@@ -14,7 +14,7 @@ var preferences := {
 var hotbar = {
 	"item0": Items.fireling,
 	"item1": Items.wateringCan,
-	"item2": null,
+	"item2": Items.peekradish,
 	"item3": null,
 	"item4": null,
 	"item5": null,

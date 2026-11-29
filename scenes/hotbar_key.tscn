@@ -11,9 +11,27 @@ texture_normal = ExtResource("1_y1pur")
 texture_focused = ExtResource("2_jdf0w")
 script = ExtResource("3_jdf0w")
 
+[node name="Label" type="Label" parent="." unique_id=1260853824]
+layout_mode = 0
+offset_left = -378.0
+offset_top = -31.0
+offset_right = 622.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.32941177, 0.25882354, 0.14901961, 1)
+theme_override_colors/font_outline_color = Color(0.99607843, 1, 0.83137256, 1)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 45
+text = "Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Item" type="Sprite2D" parent="." unique_id=115763734]
 position = Vector2(32.5, 35)
 centered = false
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]
