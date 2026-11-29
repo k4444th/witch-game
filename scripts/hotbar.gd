@@ -2,6 +2,7 @@ extends Node2D
 
 # Nodes (onready)
 @onready var keys := [
+	$HotbarKey0,
 	$HotbarKey1,
 	$HotbarKey2,
 	$HotbarKey3,
@@ -11,7 +12,6 @@ extends Node2D
 	$HotbarKey7,
 	$HotbarKey8,
 	$HotbarKey9,
-	$HotbarKey10,
 ]
 
 # Signals

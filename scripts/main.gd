@@ -88,7 +88,7 @@ func getTilesFromTileCoords(tileCoords: Vector2i):
 
 func handleHotbarKeyPressed(id: int):
 	selectedHotbarKey = id
-	print("Selected Hotbar Slot with ID ", selectedHotbarKey)
+	print("Selected Hotbar Slot with Iten ", Globals.hotbar["item" + str(selectedHotbarKey)])
 
 func _on_click_timer_timeout() -> void:
 	click = false

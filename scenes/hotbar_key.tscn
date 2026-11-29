@@ -11,5 +11,9 @@ texture_normal = ExtResource("1_y1pur")
 texture_focused = ExtResource("2_jdf0w")
 script = ExtResource("3_jdf0w")
 
+[node name="Item" type="Sprite2D" parent="." unique_id=115763734]
+position = Vector2(32.5, 35)
+centered = false
+
 [connection signal="button_down" from="." to="." method="_on_button_down"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]
