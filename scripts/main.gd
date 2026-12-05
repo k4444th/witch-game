@@ -8,20 +8,30 @@ var drag := false
 var selectedHotbarKeyId := 0
 var currentHotbarItem: Dictionary = {}
 
+# Inventory logic
+var inventoryOpen := false
+
 # Nodes (onready)
 @onready var mapNode := $Map
 @onready var witchNode := $Witch
 @onready var cameraNode := $Camera
 @onready var clickTimerNode := $ClickTimer
 @onready var hotbarNode = $HUD/HBox/Hotbar
+@onready var inventoryNode := $Inventory
 
 func _ready() -> void:
 	hotbarNode.setSelectedKey(selectedHotbarKeyId)
 	hotbarNode.connect("hotbarKeyPressed", handleHotbarKeyPressed)
+	
+	inventoryOpen = false
+	inventoryNode.visible = inventoryOpen
 
+func _process(_delta: float) -> void:
+	getKeyboardInputs()
+ 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		if not drag:
+		if not (drag or inventoryOpen):
 			if Globals.preferences["showGridCursor"]:
 				moveCursor()
 	
@@ -37,6 +47,17 @@ func _unhandled_input(event: InputEvent) -> void:
 				handleClick()
 			else:
 				pass
+
+func getKeyboardInputs():
+	if Input.is_action_just_pressed("OpenInventory"):
+		inventoryOpen = true
+		cameraNode.canMove = not inventoryOpen
+		inventoryNode.visible = inventoryOpen
+	
+	if Input.is_action_just_pressed("Escape"):
+		inventoryOpen = false
+		cameraNode.canMove = not inventoryOpen
+		inventoryNode.visible = inventoryOpen
 
 func moveCursor():
 	var mousePos = mapNode.tileNode.to_local(mapNode.tileNode.get_global_mouse_position())

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cq6sluml816ap" path="res://scenes/witch.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dplwx2k7f0sxr" path="res://scenes/hud.tscn" id="4_tbgi4"]
 [ext_resource type="Script" uid="uid://duuh2eb15yh11" path="res://scripts/camera.gd" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dg67btku2kdh2" path="res://scenes/inventory/inventory.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=976175452]
 script = ExtResource("1_jyhfs")
@@ -22,5 +23,7 @@ script = ExtResource("5_tbgi4")
 [node name="ClickTimer" type="Timer" parent="." unique_id=1703575530]
 wait_time = 0.2
 one_shot = true
+
+[node name="Inventory" parent="." unique_id=1084498622 instance=ExtResource("6_tefeu")]
 
 [connection signal="timeout" from="ClickTimer" to="." method="_on_click_timer_timeout"]

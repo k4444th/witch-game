@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dclgeg31oxhui"]
 
 [ext_resource type="Script" uid="uid://l0rkf54tfjkb" path="res://scripts/hotbar.gd" id="1_4qkdb"]
-[ext_resource type="PackedScene" uid="uid://c5qk25ma6nil0" path="res://scenes/hotbar_key.tscn" id="1_yj1xu"]
+[ext_resource type="PackedScene" uid="uid://c5qk25ma6nil0" path="res://scenes/hotbar/hotbar_key.tscn" id="1_yj1xu"]
 
 [node name="Hotbar" type="Node2D" unique_id=2039074978]
 script = ExtResource("1_4qkdb")

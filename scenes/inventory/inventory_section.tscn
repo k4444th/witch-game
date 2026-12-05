@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://yatgjy67j8vy"]
+
+[node name="InventorySection" type="TextureButton" unique_id=1205211844]
+offset_right = 40.0
+offset_bottom = 40.0
+stretch_mode = 3

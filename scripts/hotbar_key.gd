@@ -3,8 +3,15 @@ extends TextureButton
 # Item management
 var currentItem: Dictionary = {}
 
+# Selection management
+var selected: bool = false
+
 # Export variables
 @export var id: int
+
+# Textures
+@export var normalTexture := load("res://assets/inventory/grid.png")
+@export var selectedTexture := load("res://assets/inventory/grid_selected.png")
 
 # Nodes (onready)
 @onready var itemNode := $Item
@@ -39,13 +46,19 @@ func setItem():
 	if currentItem.itemType == Items.ItemType.TOOL:
 		itemNode.frame = 0
 
-func _on_pressed() -> void:
-	grab_focus()
-	move_to_front()
-	hotbarKeyPressed.emit(id)
+func setSelected(value: bool):
+	selected = value
+	updateTexture()
 
-func _on_button_down() -> void:
-	move_to_front()
+func updateTexture():
+	if selected:
+		texture_normal = selectedTexture
+		move_to_front()
+	else:
+		texture_normal = normalTexture
+
+func _on_pressed() -> void:
+	hotbarKeyPressed.emit(id)
 
 func _on_mouse_entered() -> void:
 	labelNode.visible = true

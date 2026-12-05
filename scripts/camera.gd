@@ -1,5 +1,8 @@
 extends Camera2D
 
+# prevent movement logic
+var canMove := true
+
 # map drag logic
 var dragging := false
 var lastMousePos := Vector2.ZERO
@@ -18,8 +21,9 @@ func _ready():
 	targetZoom = zoom
 
 func _process(delta):
-	position = position.lerp(targetPosition, moveSpeed * delta)
-	zoom = zoom.lerp(targetZoom, zoomSpeed * delta)
+	if canMove:
+		position = position.lerp(targetPosition, moveSpeed * delta)
+		zoom = zoom.lerp(targetZoom, zoomSpeed * delta)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

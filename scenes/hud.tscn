@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dplwx2k7f0sxr"]
 
-[ext_resource type="PackedScene" uid="uid://dclgeg31oxhui" path="res://scenes/hotbar.tscn" id="1_ahhtf"]
+[ext_resource type="PackedScene" uid="uid://dclgeg31oxhui" path="res://scenes/hotbar/hotbar.tscn" id="1_ahhtf"]
 [ext_resource type="Script" uid="uid://b3m5unacxeh0t" path="res://scripts/hud.gd" id="1_oo0fn"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2140135449]

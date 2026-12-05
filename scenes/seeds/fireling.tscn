@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b63ylp63wj6g3"]
 
-[ext_resource type="PackedScene" uid="uid://70sbpisodfjk" path="res://scenes/seed.tscn" id="1_682jx"]
+[ext_resource type="PackedScene" uid="uid://70sbpisodfjk" path="res://scenes/seeds/seed.tscn" id="1_682jx"]
 [ext_resource type="Texture2D" uid="uid://bp26fgabag31b" path="res://assets/seeds/fireling.png" id="2_q3gey"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y2do6"]

@@ -1,3 +1,4 @@
+
 extends Node2D
 
 # Nodes (onready)
@@ -17,16 +18,23 @@ extends Node2D
 # Signals
 signal hotbarKeyPressed(id: int)
 
+# Selection management
+var selectedKey: int = 0
+
 func _ready() -> void:
 	for key in keys:
 		key.connect("hotbarKeyPressed", handleHotbarKeyPressed)
 
-func setSelectedKey(id: int):
-	for key in keys:
-		key.release_focus()
-	
-	keys[id].grab_focus()
-	keys[id].move_to_front()
+	setSelectedKey(0)
+
+func setSelectedKey(id: int) -> void:
+	if id < 0 or id >= keys.size():
+		return
+	selectedKey = id
+
+	for i in range(keys.size()):
+		keys[i].setSelected(i == selectedKey)
 
 func handleHotbarKeyPressed(id: int):
+	setSelectedKey(id)
 	hotbarKeyPressed.emit(id)
