@@ -27,7 +27,6 @@ theme_override_colors/font_outline_color = Color(0.99607843, 1, 0.83137256, 1)
 theme_override_constants/outline_size = 3
 theme_override_constants/shadow_outline_size = 10
 theme_override_font_sizes/font_size = 75
-text = "Label"
 horizontal_alignment = 1
 vertical_alignment = 1
 

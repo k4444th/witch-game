@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://bbw0dtbkvbac4"]
 
 [ext_resource type="Script" uid="uid://q0m7q71h57cm" path="res://scripts/map.gd" id="1_gldc4"]
-[ext_resource type="Texture2D" uid="uid://bksmefv2mjqkv" path="res://assets/tilesets/tileset_field.png" id="1_paxxb"]
-[ext_resource type="Texture2D" uid="uid://btt6q5yiy3ef7" path="res://assets/tilesets/tileset_path.png" id="2_gldc4"]
+[ext_resource type="Texture2D" uid="uid://bksmefv2mjqkv" path="res://assets/tilesets/tileset_field_grass.png" id="1_paxxb"]
+[ext_resource type="Texture2D" uid="uid://btt6q5yiy3ef7" path="res://assets/tilesets/tileset_path_grass.png" id="2_gldc4"]
 [ext_resource type="Texture2D" uid="uid://dmdbdw7n1nugw" path="res://assets/tilesets/tileset_selector.png" id="4_0cso3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0cso3"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://depyicphj0lxv"
-path="res://.godot/imported/inventory_field.png-7eecf7d1c74237cee066200289c05a97.ctex"
+uid="uid://btt6q5yiy3ef7"
+path="res://.godot/imported/tileset_path_grass.png-9862df8f91572da963298f2cf60cd2ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/inventory/inventory_field.png"
-dest_files=["res://.godot/imported/inventory_field.png-7eecf7d1c74237cee066200289c05a97.ctex"]
+source_file="res://assets/tilesets/tileset_path_grass.png"
+dest_files=["res://.godot/imported/tileset_path_grass.png-9862df8f91572da963298f2cf60cd2ce.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 extends TextureButton
 
 # Item management
-var currentItem: Dictionary
+var currentItem: Dictionary = {}
 
 # Export variables
 @export var id: int
@@ -18,9 +18,10 @@ func _ready() -> void:
 	labelNode.visible = false
 
 func setItem():
-	if Globals.hotbar["item" + str(id)] == null:
+	if Globals.hotbar["item" + str(id)].is_empty():
 		itemNode.visible = false
 		labelNode.text = ""
+		currentItem = {}
 		return
 	
 	currentItem = Globals.hotbar["item" + str(id)]

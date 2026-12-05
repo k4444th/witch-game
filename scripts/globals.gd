@@ -7,21 +7,21 @@ var preferencesSavePath = "user://preferences.json"
 var hotbarSavePath = "user://hotbar.json"
 
 var preferences := {
-	"showGridCursor": 0,
+	"showGridCursor": true,
 	"hudScale": 0.3
 }
 
 var hotbar = {
 	"item0": Items.fireling,
-	"item1": Items.wateringCan,
-	"item2": Items.peekradish,
-	"item3": null,
-	"item4": null,
-	"item5": null,
-	"item6": null,
-	"item7": null,
-	"item8": null,
-	"item9": null
+	"item1": Items.peekradish,
+	"item2": Items.wateringCan,
+	"item3": {},
+	"item4": {},
+	"item5": {},
+	"item6": {},
+	"item7": {},
+	"item8": {},
+	"item9": {}
 }
 
 func _ready() -> void:
@@ -65,7 +65,7 @@ func loadPreferences():
 		
 		if typeof(loadedPreferences) == TYPE_DICTIONARY:
 			preferences = loadedPreferences.get("preferences", {
-					"showGridCursor": 0,
+					"showGridCursor": true,
 					"hudScale": 0.3
 				}
 			)
@@ -80,16 +80,16 @@ func loadHotbar():
 		
 		if typeof(loadedHotbar) == TYPE_DICTIONARY:
 			hotbar = loadedHotbar.get("hotbar", {
-					"item0": null,
-					"item1": null,
-					"item2": null,
-					"item3": null,
-					"item4": null,
-					"item5": null,
-					"item6": null,
-					"item7": null,
-					"item8": null,
-					"item9": null
+					"item0": {},
+					"item1": {},
+					"item2": {},
+					"item3": {},
+					"item4": {},
+					"item5": {},
+					"item6": {},
+					"item7": {},
+					"item8": {},
+					"item9": {}
 				}
 			)
 
@@ -97,13 +97,13 @@ func resetData():
 	preferences["showGridCursor"] = true
 	preferences["hudScale"] = 0.3
 	
-	hotbar["item0"] = null
-	hotbar["item1"] = null
-	hotbar["item2"] = null
-	hotbar["item3"] = null
-	hotbar["item4"] = null
-	hotbar["item5"] = null
-	hotbar["item6"] = null
-	hotbar["item7"] = null
-	hotbar["item8"] = null
-	hotbar["item9"] = null
+	hotbar["item0"] = {}
+	hotbar["item1"] = {}
+	hotbar["item2"] = {}
+	hotbar["item3"] = {}
+	hotbar["item4"] = {}
+	hotbar["item5"] = {}
+	hotbar["item6"] = {}
+	hotbar["item7"] = {}
+	hotbar["item8"] = {}
+	hotbar["item9"] = {}
