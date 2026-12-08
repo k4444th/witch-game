@@ -1,6 +1,26 @@
 [gd_scene format=3 uid="uid://yatgjy67j8vy"]
 
+[ext_resource type="Script" uid="uid://b5lvh0anub546" path="res://scripts/inventory_section.gd" id="1_cf1ba"]
+
 [node name="InventorySection" type="TextureButton" unique_id=1205211844]
-offset_right = 40.0
-offset_bottom = 40.0
 stretch_mode = 3
+script = ExtResource("1_cf1ba")
+
+[node name="Label" type="Label" parent="." unique_id=1943514194]
+layout_mode = 0
+offset_left = -282.0
+offset_top = -100.0
+offset_right = 718.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.32941177, 0.25882354, 0.14901961, 1)
+theme_override_colors/font_outline_color = Color(0.99607843, 1, 0.83137256, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 10
+theme_override_font_sizes/font_size = 75
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-# Definitions
-
 # Nodes (onready)
 @onready var hotbarNode := $HBox/Hotbar
 

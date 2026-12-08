@@ -1,15 +1,15 @@
 extends Camera2D
 
-# prevent movement logic
+# revent movement logic
 var canMove := true
 
-# map drag logic
+# Map drag logic
 var dragging := false
 var lastMousePos := Vector2.ZERO
 var targetPosition := Vector2.ZERO
 var moveSpeed := 12.0
 
-# map zoom logic
+# Map zoom logic
 var zoomStep := 0.02
 var minZoom := 0.05
 var maxZoom := 1.0

@@ -48,26 +48,37 @@ alignment = 1
 [node name="InventorySectionMaterials" parent="Control/Inventory/VBoxContainer" unique_id=1205211844 instance=ExtResource("2_4axmw")]
 layout_mode = 2
 texture_normal = ExtResource("8_ll4hh")
+sectionName = "Materials"
 
 [node name="InventorySectionPotions" parent="Control/Inventory/VBoxContainer" unique_id=50905343 instance=ExtResource("2_4axmw")]
 layout_mode = 2
 texture_normal = ExtResource("7_j21gq")
+sectionId = 1
+sectionName = "Potions"
 
 [node name="InventorySectionSpells" parent="Control/Inventory/VBoxContainer" unique_id=134101242 instance=ExtResource("2_4axmw")]
 layout_mode = 2
 texture_normal = ExtResource("6_g1nyl")
+sectionId = 2
+sectionName = "Spells"
 
 [node name="InventorySectionPlants" parent="Control/Inventory/VBoxContainer" unique_id=1306431161 instance=ExtResource("2_4axmw")]
 layout_mode = 2
 texture_normal = ExtResource("5_efxst")
+sectionId = 3
+sectionName = "Plants"
 
 [node name="InventorySectionTools" parent="Control/Inventory/VBoxContainer" unique_id=2122390551 instance=ExtResource("2_4axmw")]
 layout_mode = 2
 texture_normal = ExtResource("4_l6cit")
+sectionId = 4
+sectionName = "Tools"
 
 [node name="InventorySectionMisc" parent="Control/Inventory/VBoxContainer" unique_id=1920690639 instance=ExtResource("2_4axmw")]
 layout_mode = 2
 texture_normal = ExtResource("3_x4j3l")
+sectionId = 5
+sectionName = "Misc"
 
 [node name="Slots" type="Node2D" parent="Control/Inventory" unique_id=539742027]
 position = Vector2(-650, -450)
