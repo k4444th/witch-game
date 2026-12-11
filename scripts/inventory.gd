@@ -8,49 +8,53 @@ var cols := 7
 var slotSize := Vector2(175, 175)
 
 # State variables
-var currentSection = Sections.MATERIALS
+var currentSection = -1
+var currentItems = []
 
 # Nodes (onready)
-@onready var slotsNode := $Control/Inventory/Slots
+@onready var scrollBarNode := $Control/Panel/ScrollBar
+@onready var slotsNode := $Control/Panel/ScrollBar/Slots
 @onready var sectionNodes := [
-	$Control/Inventory/VBoxContainer/InventorySectionMaterials,
-	$Control/Inventory/VBoxContainer/InventorySectionPotions,
-	$Control/Inventory/VBoxContainer/InventorySectionSpells,
-	$Control/Inventory/VBoxContainer/InventorySectionPlants,
-	$Control/Inventory/VBoxContainer/InventorySectionTools,
-	$Control/Inventory/VBoxContainer/InventorySectionMisc
+	$Control/VBoxContainer/InventorySectionMaterials,
+	$Control/VBoxContainer/InventorySectionPotions,
+	$Control/VBoxContainer/InventorySectionSpells,
+	$Control/VBoxContainer/InventorySectionPlants,
+	$Control/VBoxContainer/InventorySectionTools,
+	$Control/VBoxContainer/InventorySectionMisc
 ]
 
 # Preload scenes
 var inventorySlotScene := load("res://scenes/inventory/inventory_slot.tscn")
 
-# Enums
-enum Sections {
-	MATERIALS = 0,
-	POTIONS = 1,
-	SPELLS = 2,
-	PLANTS = 3,
-	TOOLS = 4,
-	MISC = 5
-}
-
 func _ready() -> void:
 	for section in sectionNodes:
 		section.connect("sectionSelected", handleSectionSelected)
 	
-	createInventorySlots()
+	handleSectionSelected(Items.ItemType.MATERIAL)
 
 func handleSectionSelected(sectionId: int):
+	if currentSection == sectionId:
+		return
+	
 	currentSection = sectionId
-	print(currentSection)
+	
+	clearInventorySlots()
+	createInventorySlots()
+	
+	scrollBarNode.scroll_vertical = 0
+
+func clearInventorySlots():
+	for child in slotsNode.get_children():
+		child.queue_free()
 
 func createInventorySlots():
-	for row in rows:
-		for col in cols:
+	currentItems.clear()
+	
+	var i = 0
+	for item in Globals.inventory.inventory:
+		if item.itemType == currentSection:
+			currentItems.append(item)
 			var newInventorySlot = inventorySlotScene.instantiate()
-			newInventorySlot.id = row * cols + col
-			
-			var xPos := slotSize.x * col
-			var yPos := slotSize.y * row
-			newInventorySlot.position = Vector2(xPos, yPos)
+			newInventorySlot.id = i
 			slotsNode.add_child(newInventorySlot)
+			i += 1

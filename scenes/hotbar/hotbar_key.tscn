@@ -17,9 +17,9 @@ centered = false
 [node name="TextBackground" type="NinePatchRect" parent="." unique_id=269114852]
 layout_mode = 0
 offset_left = 35.0
-offset_top = -125.0
+offset_top = -140.0
 offset_right = 206.0
-offset_bottom = 10.0
+offset_bottom = -5.0
 texture = ExtResource("3_qdbec")
 region_rect = Rect2(0, 0, 299, 100)
 patch_margin_left = 10

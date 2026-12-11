@@ -1,8 +1,12 @@
 extends Node
 
 enum ItemType {
+	MATERIAL,
+	POTION,
+	SPELL,
 	PLANT,
-	TOOL
+	TOOL,
+	MISC
 }
 
 var wateringCan := {

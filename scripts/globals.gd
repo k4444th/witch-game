@@ -5,6 +5,7 @@ extends Node
 
 var preferencesSavePath = "user://preferences.json"
 var hotbarSavePath = "user://hotbar.json"
+var inventorySavePath = "user://inventory.json"
 
 var preferences := {
 	"showGridCursor": true,
@@ -12,9 +13,9 @@ var preferences := {
 }
 
 var hotbar = {
-	"item0": Items.fireling,
-	"item1": Items.peekradish,
-	"item2": Items.wateringCan,
+	"item0": {},
+	"item1": {},
+	"item2": {},
 	"item3": {},
 	"item4": {},
 	"item5": {},
@@ -22,6 +23,14 @@ var hotbar = {
 	"item7": {},
 	"item8": {},
 	"item9": {}
+}
+
+var inventory = {
+	"inventory": [
+		Items.fireling,
+		Items.peekradish,
+		Items.wateringCan
+	]
 }
 
 func _ready() -> void:
@@ -32,6 +41,7 @@ func _ready() -> void:
 func saveData():
 	savePreferences()
 	saveHotbar()
+	saveInventory()
 
 func savePreferences():
 	var newPreferences = {
@@ -51,9 +61,19 @@ func saveHotbar():
 	hotbarFile.store_string(JSON.stringify(newHotbar))
 	hotbarFile.close()
 
+func saveInventory():
+	var newInventory = {
+		"inventory": inventory
+	}
+	
+	var inventoryFile = FileAccess.open(inventorySavePath, FileAccess.WRITE)
+	inventoryFile.store_string(JSON.stringify(newInventory))
+	inventoryFile.close()
+
 func loadData():
 	loadPreferences()
 	loadHotbar()
+	loadInventory()
 
 func loadPreferences():
 	if FileAccess.file_exists(preferencesSavePath):
@@ -93,6 +113,20 @@ func loadHotbar():
 				}
 			)
 
+func loadInventory():
+	if FileAccess.file_exists(inventorySavePath):
+		var file = FileAccess.open(inventorySavePath, FileAccess.READ)
+		var content = file.get_as_text()
+		file.close()
+
+		var loadedInventory = JSON.parse_string(content)
+		
+		if typeof(loadedInventory) == TYPE_DICTIONARY:
+			inventory = loadedInventory.get("inventory", {
+					"inventory": []
+				}
+			)
+
 func resetData():
 	preferences["showGridCursor"] = true
 	preferences["hudScale"] = 0.3
@@ -107,3 +141,5 @@ func resetData():
 	hotbar["item7"] = {}
 	hotbar["item8"] = {}
 	hotbar["item9"] = {}
+	
+	inventory["inventory"] = []

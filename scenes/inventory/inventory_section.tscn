@@ -9,8 +9,9 @@ script = ExtResource("1_cf1ba")
 
 [node name="TextBackground" type="NinePatchRect" parent="." unique_id=1870029496]
 layout_mode = 0
+offset_left = 135.0
 offset_top = -135.0
-offset_right = 171.0
+offset_right = 306.0
 texture = ExtResource("2_upp56")
 region_rect = Rect2(0, 0, 299, 100)
 patch_margin_left = 10

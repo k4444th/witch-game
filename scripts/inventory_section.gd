@@ -4,7 +4,7 @@ extends TextureButton
 var padding := 20
 
 # Export variables
-@export var sectionId: int
+@export var sectionId: Items.ItemType
 @export var sectionName: String
 
 # Nodes (onready)
