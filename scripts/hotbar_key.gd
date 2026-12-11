@@ -6,6 +6,9 @@ var currentItem: Dictionary = {}
 # Selection management
 var selected: bool = false
 
+# TextBubble variables
+var padding := 20
+
 # Export variables
 @export var id: int
 
@@ -15,14 +18,15 @@ var selected: bool = false
 
 # Nodes (onready)
 @onready var itemNode := $Item
-@onready var labelNode := $Label
+@onready var textBackgroundNode := $TextBackground
+@onready var labelNode := $TextBackground/Label
 
 # Signals
 signal hotbarKeyPressed(id: int)
 
 func _ready() -> void:
 	setItem()
-	labelNode.visible = false
+	textBackgroundNode.visible = false
 
 func setItem():
 	if Globals.hotbar["item" + str(id)].is_empty():
@@ -34,6 +38,11 @@ func setItem():
 	currentItem = Globals.hotbar["item" + str(id)]
 	itemNode.texture = load(currentItem.texture)
 	labelNode.text = currentItem.name
+	
+	labelNode.position.x = padding
+	var textWidth = labelNode.get_minimum_size().x
+	textBackgroundNode.size.x = textWidth + padding * 2
+	textBackgroundNode.position.x = - textBackgroundNode.size.x / 2 + texture_normal.get_size().x / 2
 	
 	var customScale = float(texture_normal.get_height()) / float(itemNode.texture.get_height()) * 0.7
 	itemNode.scale = Vector2(customScale, customScale)
@@ -61,7 +70,8 @@ func _on_pressed() -> void:
 	hotbarKeyPressed.emit(id)
 
 func _on_mouse_entered() -> void:
-	labelNode.visible = true
+	if labelNode.text != "":
+		textBackgroundNode.visible = true
 
 func _on_mouse_exited() -> void:
-	labelNode.visible = false
+	textBackgroundNode.visible = false
