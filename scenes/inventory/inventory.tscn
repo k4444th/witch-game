@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bgft1j8hgub1s" path="res://assets/inventory/iconSpells.png" id="6_g1nyl"]
 [ext_resource type="Texture2D" uid="uid://but5p0tf87620" path="res://assets/inventory/iconPotions.png" id="7_j21gq"]
 [ext_resource type="Texture2D" uid="uid://bg8jy1d0tvk6f" path="res://assets/inventory/iconMaterials.png" id="8_ll4hh"]
+[ext_resource type="Texture2D" uid="uid://wce8jm8j3vmi" path="res://assets/inventory/inventory_title.png" id="10_efxst"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=1084498622]
 layer = 100
@@ -92,15 +93,28 @@ grow_vertical = 2
 
 [node name="ScrollBar" type="ScrollContainer" parent="Control/Panel" unique_id=1049004774]
 layout_mode = 0
-offset_left = -190.0
-offset_top = -117.0
-offset_right = 1262.0
-offset_bottom = 1063.0
+offset_left = -191.0
+offset_top = -170.0
+offset_right = 1279.0
+offset_bottom = 1202.0
 scale = Vector2(0.25, 0.25)
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
 
-[node name="Slots" type="GridContainer" parent="Control/Panel/ScrollBar" unique_id=867947461]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel/ScrollBar" unique_id=604275793]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/Panel/ScrollBar/VBoxContainer" unique_id=1209587254]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+
+[node name="Slots" type="GridContainer" parent="Control/Panel/ScrollBar/VBoxContainer" unique_id=867947461]
 layout_mode = 2
 theme_override_constants/h_separation = -66
 theme_override_constants/v_separation = -66
 columns = 8
+
+[node name="Title" type="Sprite2D" parent="Control" unique_id=1905478739]
+position = Vector2(0, -177)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("10_efxst")

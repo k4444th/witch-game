@@ -13,7 +13,7 @@ var currentItems = []
 
 # Nodes (onready)
 @onready var scrollBarNode := $Control/Panel/ScrollBar
-@onready var slotsNode := $Control/Panel/ScrollBar/Slots
+@onready var slotsNode := $Control/Panel/ScrollBar/VBoxContainer/Slots
 @onready var sectionNodes := [
 	$Control/VBoxContainer/InventorySectionMaterials,
 	$Control/VBoxContainer/InventorySectionPotions,
@@ -58,3 +58,7 @@ func createInventorySlots():
 			newInventorySlot.id = i
 			slotsNode.add_child(newInventorySlot)
 			i += 1
+	
+	for bla in range(100):
+		var newInventorySlot = inventorySlotScene.instantiate()
+		slotsNode.add_child(newInventorySlot)
