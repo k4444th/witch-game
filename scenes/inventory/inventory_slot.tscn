@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://tvcfnhvccb6t"]
 
 [ext_resource type="Texture2D" uid="uid://b16il4v5ewxl3" path="res://assets/inventory/grid.png" id="1_5agom"]
-[ext_resource type="Texture2D" uid="uid://dc4ptbn0umidg" path="res://assets/inventory/grid_selected.png" id="2_c7w7p"]
 [ext_resource type="Script" uid="uid://c8jyunqp1tbh4" path="res://scripts/inventory_slot.gd" id="2_u6pog"]
 
 [node name="InventorySlot" type="TextureButton" unique_id=666332601]
@@ -11,6 +10,11 @@ offset_top = -35.0
 offset_right = 209.0
 offset_bottom = 206.0
 texture_normal = ExtResource("1_5agom")
-texture_focused = ExtResource("2_c7w7p")
 stretch_mode = 3
 script = ExtResource("2_u6pog")
+
+[node name="Item" type="Sprite2D" parent="." unique_id=825218886]
+position = Vector2(32.5, 35)
+centered = false
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

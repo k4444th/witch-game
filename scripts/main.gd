@@ -9,6 +9,11 @@ var selectedHotbarKeyId := 0
 var currentHotbarItem: Dictionary = {}
 
 # Inventory logic
+var selectedInventorySectionId := Items.ItemType.MATERIAL
+var selectedInventorySlotId := 0
+var currentInventoryItem: Dictionary = {}
+
+# Inventory logic
 var inventoryOpen := false
 
 # Nodes (onready)
@@ -22,6 +27,7 @@ var inventoryOpen := false
 func _ready() -> void:
 	hotbarNode.setSelectedKey(selectedHotbarKeyId)
 	hotbarNode.connect("hotbarKeyPressed", handleHotbarKeyPressed)
+	inventoryNode.connect("inventorySlotPressed", handleInventorySlotPressed)
 	
 	inventoryOpen = false
 	inventoryNode.visible = inventoryOpen
@@ -118,6 +124,20 @@ func handleHotbarKeyPressed(id: int):
 	selectedHotbarKeyId = id
 	currentHotbarItem = Globals.hotbar["item" + str(selectedHotbarKeyId)]
 	print("Selected Hotbar Slot with Item ", currentHotbarItem)
+
+func handleInventorySlotPressed(sectionId: Items.ItemType, slotId: int):
+	selectedInventorySectionId = sectionId
+	selectedInventorySlotId = slotId
+	
+	var i = 0
+	for item in Globals.inventory.inventory:
+		if item.itemType == sectionId:
+			if i == slotId:
+				currentInventoryItem = item
+				print("Selected Inventory Slot with Sectionid ", selectedInventorySectionId, " and Item ", currentInventoryItem)
+				return
+			i += 1
+	
 
 func _on_click_timer_timeout() -> void:
 	click = false

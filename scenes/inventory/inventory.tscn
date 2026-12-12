@@ -118,3 +118,29 @@ columns = 8
 position = Vector2(0, -177)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("10_efxst")
+
+[node name="EmptyLabel" type="Label" parent="." unique_id=2091274020]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = -90.5
+offset_right = 172.0
+offset_bottom = 44.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.32941177, 0.25882354, 0.14901961, 1)
+theme_override_colors/font_outline_color = Color(0.99607843, 1, 0.83137256, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 10
+theme_override_font_sizes/font_size = 50
+text = "Nothing here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Item" type="Sprite2D" parent="EmptyLabel" unique_id=1070734650]
+position = Vector2(32.5, 35)
+centered = false

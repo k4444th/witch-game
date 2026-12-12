@@ -62,9 +62,10 @@ func setSelected(value: bool):
 func updateTexture():
 	if selected:
 		texture_normal = selectedTexture
-		move_to_front()
+		z_index = 10
 	else:
 		texture_normal = normalTexture
+		z_index = 1
 
 func _on_pressed() -> void:
 	hotbarKeyPressed.emit(id)
