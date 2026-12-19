@@ -9,8 +9,6 @@ var selectedHotbarKeyId := 0
 var currentHotbarItem: Dictionary = {}
 
 # Inventory logic
-var selectedInventorySectionId := Items.ItemType.MATERIAL
-var selectedInventorySlotId := 0
 var currentInventoryItem: Dictionary = {}
 
 # Inventory logic
@@ -54,16 +52,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				pass
 
-func getKeyboardInputs():
+func getKeyboardInputs():	
 	if Input.is_action_just_pressed("OpenInventory"):
 		inventoryOpen = true
 		cameraNode.canMove = not inventoryOpen
 		inventoryNode.visible = inventoryOpen
+		witchNode.canMove = false
 	
 	if Input.is_action_just_pressed("Escape"):
 		inventoryOpen = false
 		cameraNode.canMove = not inventoryOpen
 		inventoryNode.visible = inventoryOpen
+		witchNode.canMove = true
 
 func moveCursor():
 	var mousePos = mapNode.tileNode.to_local(mapNode.tileNode.get_global_mouse_position())
@@ -125,19 +125,9 @@ func handleHotbarKeyPressed(id: int):
 	currentHotbarItem = Globals.hotbar["item" + str(selectedHotbarKeyId)]
 	print("Selected Hotbar Slot with Item ", currentHotbarItem)
 
-func handleInventorySlotPressed(sectionId: Items.ItemType, slotId: int):
-	selectedInventorySectionId = sectionId
-	selectedInventorySlotId = slotId
-	
-	var i = 0
-	for item in Globals.inventory.inventory:
-		if item.itemType == sectionId:
-			if i == slotId:
-				currentInventoryItem = item
-				print("Selected Inventory Slot with Sectionid ", selectedInventorySectionId, " and Item ", currentInventoryItem)
-				return
-			i += 1
-	
+func handleInventorySlotPressed(currentItem: Dictionary):
+	currentInventoryItem = currentItem
+	print("Selected Inventory Slot with Item ", currentInventoryItem)
 
 func _on_click_timer_timeout() -> void:
 	click = false

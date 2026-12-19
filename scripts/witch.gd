@@ -5,6 +5,7 @@ var direction := Vector2.ZERO
 var initialSpeed := 500.0
 var maxSpeed := 1000.0
 var speed := initialSpeed
+var canMove := true
 
 # Nodes (onready)
 @onready var sprite := $Sprite
@@ -15,9 +16,10 @@ func _process(_delta: float) -> void:
 	moveSprite()
 
 func getKeyboardInputs():
-	direction.x = Input.get_axis("Left", "Right")
-	direction.y = Input.get_axis("Up", "Down")
-	direction = direction.normalized()
+	if canMove:
+		direction.x = Input.get_axis("Left", "Right")
+		direction.y = Input.get_axis("Up", "Down")
+		direction = direction.normalized()
 
 func setAnimation():
 	var animationString := "walk_" if direction else "idle_"

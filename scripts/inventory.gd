@@ -9,6 +9,7 @@ var slotSize := Vector2(175, 175)
 
 # Selection management
 var selectedSlot: int = 0
+var currentItem: Dictionary = {}
 
 # State variables
 var currentSection = -1
@@ -26,27 +27,33 @@ var currentItems = []
 	$Control/VBoxContainer/InventorySectionTools,
 	$Control/VBoxContainer/InventorySectionMisc
 ]
+@onready var previewImage := $ItemPreview/PreviewImage
+@onready var previewTitle := $ItemPreview/PreviewTitle
+@onready var previewDescription := $ItemPreview/PreviewDescription
 
 # Preload scenes
 var inventorySlotScene := load("res://scenes/inventory/inventory_slot.tscn")
 
 # Signals
-signal inventorySlotPressed(sectionId: Items.ItemType, slotId: int)
+signal inventorySlotPressed(currentItem: Dictionary)
 
 func _ready() -> void:
 	for section in sectionNodes:
 		section.connect("sectionSelected", handleSectionSelected)
 	
 	handleSectionSelected(Items.ItemType.MATERIAL)
+	setPreview()
 
 func handleSectionSelected(sectionId: int):
 	if currentSection == sectionId:
 		return
 	
 	currentSection = sectionId
+	currentItem = {}
 	
 	clearInventorySlots()
 	createInventorySlots()
+	setPreview()
 	
 	scrollBarNode.scroll_vertical = 0
 
@@ -83,5 +90,36 @@ func setSelectedSlot(id: int) -> void:
 		slotsNode.get_child(i).setSelected(i == selectedSlot)
 
 func handleInventorySlotPressed(id: int):
+	print("hi")
 	setSelectedSlot(id)
-	inventorySlotPressed.emit(currentSection, selectedSlot)
+
+	var i = 0
+	for item in Globals.inventory.inventory:
+		if item.itemType == currentSection:
+			if i == selectedSlot:
+				currentItem = item
+				setPreview()
+				inventorySlotPressed.emit(currentItem)
+				return
+			i += 1
+
+func setPreview():
+	if currentItem:
+		previewTitle.text = currentItem.name
+		previewDescription.text = currentItem.desctiption
+		
+		previewImage.texture = load(currentItem.texture)
+		
+		var customScale = 125.0 / float(previewImage.texture.get_height()) * 0.7
+		previewImage.scale = Vector2(customScale, customScale)
+		previewImage.hframes = currentItem.textureFrames
+		
+		if currentItem.itemType == Items.ItemType.PLANT:
+			previewImage.frame = currentItem.textureFrames - 1
+	
+		if currentItem.itemType == Items.ItemType.TOOL:
+			previewImage.frame = 0
+	else:
+		previewTitle.text = ""
+		previewDescription.text = ""
+		previewImage.texture = null

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://but5p0tf87620" path="res://assets/inventory/iconPotions.png" id="7_j21gq"]
 [ext_resource type="Texture2D" uid="uid://bg8jy1d0tvk6f" path="res://assets/inventory/iconMaterials.png" id="8_ll4hh"]
 [ext_resource type="Texture2D" uid="uid://wce8jm8j3vmi" path="res://assets/inventory/inventory_title.png" id="10_efxst"]
+[ext_resource type="Texture2D" uid="uid://bp26fgabag31b" path="res://assets/seeds/fireling.png" id="11_g1nyl"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=1084498622]
 layer = 100
@@ -132,15 +133,44 @@ offset_bottom = 44.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
-theme_override_colors/font_shadow_color = Color(0.32941177, 0.25882354, 0.14901961, 1)
-theme_override_colors/font_outline_color = Color(0.99607843, 1, 0.83137256, 1)
-theme_override_constants/outline_size = 3
-theme_override_constants/shadow_outline_size = 10
 theme_override_font_sizes/font_size = 50
 text = "Nothing here"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Item" type="Sprite2D" parent="EmptyLabel" unique_id=1070734650]
-position = Vector2(32.5, 35)
-centered = false
+[node name="ItemPreview" type="Node2D" parent="." unique_id=24061522]
+
+[node name="PreviewImage" type="Sprite2D" parent="ItemPreview" unique_id=1741639243]
+position = Vector2(830, 212)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("11_g1nyl")
+hframes = 6
+frame = 5
+
+[node name="PreviewTitle" type="Label" parent="ItemPreview" unique_id=359638929]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 769.0
+offset_top = 277.0
+offset_right = 893.0
+offset_bottom = 352.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
+theme_override_font_sizes/font_size = 18
+text = "Fireling
+"
+horizontal_alignment = 1
+
+[node name="PreviewDescription" type="Label" parent="ItemPreview" unique_id=1965729763]
+offset_left = 773.0
+offset_top = 316.0
+offset_right = 890.0
+offset_bottom = 458.0
+theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
+theme_override_font_sizes/font_size = 10
+text = "The fireling is a plant."
+autowrap_mode = 2
