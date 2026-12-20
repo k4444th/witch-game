@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://but5p0tf87620" path="res://assets/inventory/iconPotions.png" id="7_j21gq"]
 [ext_resource type="Texture2D" uid="uid://bg8jy1d0tvk6f" path="res://assets/inventory/iconMaterials.png" id="8_ll4hh"]
 [ext_resource type="Texture2D" uid="uid://wce8jm8j3vmi" path="res://assets/inventory/inventory_title.png" id="10_efxst"]
-[ext_resource type="Texture2D" uid="uid://bp26fgabag31b" path="res://assets/seeds/fireling.png" id="11_g1nyl"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=1084498622]
 layer = 100
@@ -144,16 +143,18 @@ text = "Nothing here"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ItemPreview" type="Node2D" parent="." unique_id=24061522]
+[node name="ItemPreview" type="Control" parent="." unique_id=1603720231]
+layout_mode = 3
+anchors_preset = 0
 
 [node name="PreviewImage" type="Sprite2D" parent="ItemPreview" unique_id=1741639243]
 position = Vector2(830, 212)
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("11_g1nyl")
 hframes = 6
 frame = 5
 
 [node name="PreviewTitle" type="Label" parent="ItemPreview" unique_id=359638929]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -167,16 +168,40 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
 theme_override_font_sizes/font_size = 18
-text = "Fireling"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PreviewDescription" type="Label" parent="ItemPreview" unique_id=1965729763]
+[node name="ScrollBar" type="ScrollContainer" parent="ItemPreview" unique_id=1976820794]
+layout_mode = 0
 offset_left = 773.0
-offset_top = 318.0
-offset_right = 890.0
-offset_bottom = 458.0
+offset_top = 316.0
+offset_right = 1243.0
+offset_bottom = 900.0
+scale = Vector2(0.25, 0.25)
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ItemPreview/ScrollBar" unique_id=1491778230]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ItemPreview/ScrollBar/VBoxContainer" unique_id=1034714598]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ItemPreview/ScrollBar/VBoxContainer" unique_id=326660134]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ItemPreview/ScrollBar/VBoxContainer/HBoxContainer" unique_id=1134603732]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+
+[node name="PreviewDescription" type="Label" parent="ItemPreview/ScrollBar/VBoxContainer/HBoxContainer" unique_id=1965729763]
+custom_minimum_size = Vector2(450, 5)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.8901961, 0.76862746, 0.47843137, 1)
-theme_override_font_sizes/font_size = 10
-text = "The fireling is a plant."
+theme_override_font_sizes/font_size = 35
 autowrap_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="ItemPreview/ScrollBar/VBoxContainer/HBoxContainer" unique_id=546007487]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2

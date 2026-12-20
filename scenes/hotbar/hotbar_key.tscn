@@ -15,6 +15,7 @@ position = Vector2(32.5, 35)
 centered = false
 
 [node name="TextBackground" type="NinePatchRect" parent="." unique_id=269114852]
+visible = false
 layout_mode = 0
 offset_left = 35.0
 offset_top = -140.0

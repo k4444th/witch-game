@@ -30,7 +30,7 @@ var currentItems = []
 ]
 @onready var previewImage := $ItemPreview/PreviewImage
 @onready var previewTitle := $ItemPreview/PreviewTitle
-@onready var previewDescription := $ItemPreview/PreviewDescription
+@onready var previewDescription := $ItemPreview/ScrollBar/VBoxContainer/HBoxContainer/PreviewDescription
 
 # Preload scenes
 var inventorySlotScene := load("res://scenes/inventory/inventory_slot.tscn")

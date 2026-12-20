@@ -9,6 +9,9 @@ var selected: bool = false
 # Item management
 var currentItem: Dictionary = {}
 
+# Drag logic
+var dragging := false
+
 # Textures
 @export var normalTexture := load("res://assets/inventory/grid.png")
 @export var selectedTexture := load("res://assets/inventory/grid_selected.png")
@@ -53,3 +56,11 @@ func updateTexture():
 
 func _on_pressed() -> void:
 	inventorySlotPressed.emit(id)
+
+func _on_button_down() -> void:
+	dragging = true
+	print("hi")
+
+func _on_button_up() -> void:
+	dragging = false
+	print("hu")
