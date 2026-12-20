@@ -14,13 +14,13 @@ script = ExtResource("1_jyhfs")
 
 [node name="Witch" parent="." unique_id=2058765097 instance=ExtResource("2_sugp2")]
 
+[node name="Camera" type="Camera2D" parent="Witch" unique_id=511973103]
+zoom = Vector2(0.25, 0.25)
+script = ExtResource("5_tbgi4")
+
 [node name="HUD" parent="." unique_id=392629263 instance=ExtResource("4_tbgi4")]
 
 [node name="Inventory" parent="." unique_id=1084498622 instance=ExtResource("6_tefeu")]
-
-[node name="Camera" type="Camera2D" parent="." unique_id=511973103]
-zoom = Vector2(0.25, 0.25)
-script = ExtResource("5_tbgi4")
 
 [node name="ClickTimer" type="Timer" parent="." unique_id=1703575530]
 wait_time = 0.2

@@ -33,20 +33,20 @@ func _input(event: InputEvent) -> void:
 			if dragging:
 				lastMousePos = get_viewport().get_mouse_position()
 		
-		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			zoomAtMouse (1 - zoomStep)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			zoomAtMouse (1 - zoomStep)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			zoomAtMouse (1 + zoomStep)
 	
 	if event is InputEventPanGesture:
 		zoomAtMouse(1 + zoomStep if event.delta.y > 0 else 1 - zoomStep)
 	
-	elif event is InputEventMouseMotion and dragging:
-		var currentMousePos = get_viewport().get_mouse_position()
-		var delta = currentMousePos - lastMousePos
-
-		targetPosition -= delta / zoom.x
-		lastMousePos = currentMousePos
+	#elif event is InputEventMouseMotion and dragging:
+		#var currentMousePos = get_viewport().get_mouse_position()
+		#var delta = currentMousePos - lastMousePos
+#
+		#targetPosition -= delta / zoom.x
+		#lastMousePos = currentMousePos
 
 func zoomAtMouse(factor: float) -> void:
 	var viewport := get_viewport()

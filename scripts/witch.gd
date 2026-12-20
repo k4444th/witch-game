@@ -3,7 +3,7 @@ extends CharacterBody2D
 # Movement variables
 var direction := Vector2.ZERO
 var initialSpeed := 500.0
-var maxSpeed := 1000.0
+var maxSpeed := 1500.0
 var speed := initialSpeed
 var canMove := true
 
