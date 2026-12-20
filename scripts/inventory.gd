@@ -19,6 +19,7 @@ var currentItems = []
 @onready var scrollBarNode := $Control/Panel/ScrollBar
 @onready var slotsNode := $Control/Panel/ScrollBar/VBoxContainer/Slots
 @onready var emptyLabelNode := $EmptyLabel
+@onready var inventorySectionSelectorNode := $Control/InventorySectionSelector
 @onready var sectionNodes := [
 	$Control/VBoxContainer/InventorySectionMaterials,
 	$Control/VBoxContainer/InventorySectionPotions,
@@ -53,6 +54,7 @@ func handleSectionSelected(sectionId: int):
 	
 	clearInventorySlots()
 	createInventorySlots()
+	setInventorySectionSelector()
 	setPreview()
 	
 	scrollBarNode.scroll_vertical = 0
@@ -123,3 +125,8 @@ func setPreview():
 		previewTitle.text = ""
 		previewDescription.text = ""
 		previewImage.texture = null
+
+func setInventorySectionSelector():
+	inventorySectionSelectorNode.global_position = sectionNodes[currentSection].global_position
+	inventorySectionSelectorNode.global_position.x += (sectionNodes[currentSection].get_parent().size.x * sectionNodes[currentSection].get_parent().scale.x) / 2
+	inventorySectionSelectorNode.global_position.y += (sectionNodes[currentSection].texture_normal.get_size().y * sectionNodes[currentSection].scale.y) / 9

@@ -8,6 +8,7 @@ stretch_mode = 3
 script = ExtResource("1_cf1ba")
 
 [node name="TextBackground" type="NinePatchRect" parent="." unique_id=1870029496]
+visible = false
 layout_mode = 0
 offset_left = 135.0
 offset_top = -135.0
