@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://wce8jm8j3vmi" path="res://assets/inventory/inventory_title.png" id="10_efxst"]
 
 [node name="Inventory" type="CanvasLayer" unique_id=1084498622]
-layer = 100
+layer = 10
 script = ExtResource("1_l6cit")
 
 [node name="Control" type="Control" parent="." unique_id=926676839]
@@ -203,5 +203,9 @@ theme_override_font_sizes/font_size = 35
 autowrap_mode = 2
 
 [node name="MarginContainer2" type="MarginContainer" parent="ItemPreview/ScrollBar/VBoxContainer/HBoxContainer" unique_id=546007487]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="ItemPreview/ScrollBar/VBoxContainer" unique_id=1135782954]
 custom_minimum_size = Vector2(5, 5)
 layout_mode = 2

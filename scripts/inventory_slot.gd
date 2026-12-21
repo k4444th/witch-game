@@ -10,7 +10,10 @@ var selected: bool = false
 var currentItem: Dictionary = {}
 
 # Drag logic
+var startedDrag := false
 var dragging := false
+var dragStartPos := Vector2.ZERO
+var currentMousePos := Vector2.ZERO
 
 # Textures
 @export var normalTexture := load("res://assets/inventory/grid.png")
@@ -21,6 +24,13 @@ var dragging := false
 
 # Signals
 signal inventorySlotPressed(id: int)
+signal startItemDrag(item: Dictionary)
+signal endItemDrag(item: Dictionary)
+
+func _process(_delta: float) -> void:
+	if startedDrag and not dragging:
+		currentMousePos = get_global_mouse_position()
+		checkDrag()
 
 func setItem(newItem):
 	if newItem.is_empty():
@@ -54,13 +64,22 @@ func updateTexture():
 		texture_normal = normalTexture
 		z_index = 1
 
+func checkDrag():
+	if abs(dragStartPos - currentMousePos).length() > 15:
+		dragging = true
+		startDrag()
+
+func startDrag():
+	startItemDrag.emit(currentItem)
+
 func _on_pressed() -> void:
 	inventorySlotPressed.emit(id)
 
 func _on_button_down() -> void:
-	dragging = true
-	print("hi")
+	startedDrag = true
+	dragStartPos = get_global_mouse_position()
 
 func _on_button_up() -> void:
+	startedDrag = false
 	dragging = false
-	print("hu")
+	endItemDrag.emit()

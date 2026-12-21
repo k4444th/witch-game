@@ -17,4 +17,6 @@ script = ExtResource("2_u6pog")
 position = Vector2(32.5, 35)
 centered = false
 
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,6 +1,6 @@
 extends Camera2D
 
-# revent movement logic
+# prevent movement logic
 var canMove := true
 
 # Map zoom logic

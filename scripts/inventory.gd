@@ -37,6 +37,8 @@ var inventorySlotScene := load("res://scenes/inventory/inventory_slot.tscn")
 
 # Signals
 signal inventorySlotPressed(currentItem: Dictionary)
+signal startItemDrag(item: Dictionary)
+signal endItemDrag()
 
 func _ready() -> void:
 	for section in sectionNodes:
@@ -59,6 +61,12 @@ func handleSectionSelected(sectionId: int):
 	
 	scrollBarNode.scroll_vertical = 0
 
+func handleStartItemDrag(item: Dictionary):
+	startItemDrag.emit(item)
+
+func handleEndItemDrag():
+	endItemDrag.emit()
+
 func clearInventorySlots():
 	for child in slotsNode.get_children():
 		child.queue_free()
@@ -76,6 +84,8 @@ func createInventorySlots():
 			slotsNode.add_child(newInventorySlot)
 			newInventorySlot.setItem(item)
 			newInventorySlot.connect("inventorySlotPressed", handleInventorySlotPressed)
+			newInventorySlot.connect("startItemDrag", handleStartItemDrag)
+			newInventorySlot.connect("endItemDrag", handleEndItemDrag)
 			i += 1
 	
 	if i == 0:
@@ -92,7 +102,6 @@ func setSelectedSlot(id: int) -> void:
 		slotsNode.get_child(i).setSelected(i == selectedSlot)
 
 func handleInventorySlotPressed(id: int):
-	print("hi")
 	setSelectedSlot(id)
 
 	var i = 0

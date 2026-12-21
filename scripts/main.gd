@@ -21,11 +21,17 @@ var inventoryOpen := false
 @onready var clickTimerNode := $ClickTimer
 @onready var hotbarNode = $HUD/HBox/Hotbar
 @onready var inventoryNode := $Inventory
+@onready var dragItemNode := $DragItem
+
+# Preload scenes
+var dragItemScene := load("res://scenes/inventory/drag_item.tscn")
 
 func _ready() -> void:
 	hotbarNode.setSelectedKey(selectedHotbarKeyId)
 	hotbarNode.connect("hotbarKeyPressed", handleHotbarKeyPressed)
 	inventoryNode.connect("inventorySlotPressed", handleInventorySlotPressed)
+	inventoryNode.connect("startItemDrag", handleStartItemDrag)
+	inventoryNode.connect("endItemDrag", handleEndItemDrag)
 	
 	inventoryOpen = false
 	inventoryNode.visible = inventoryOpen
@@ -52,7 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				pass
 
-func getKeyboardInputs():	
+func getKeyboardInputs():
 	if Input.is_action_just_pressed("OpenInventory"):
 		inventoryOpen = true
 		cameraNode.canMove = not inventoryOpen
@@ -128,6 +134,15 @@ func handleHotbarKeyPressed(id: int):
 func handleInventorySlotPressed(currentItem: Dictionary):
 	currentInventoryItem = currentItem
 	print("Selected Inventory Slot with Item ", currentInventoryItem)
+
+func handleStartItemDrag(item: Dictionary):
+	var newDragItem = dragItemScene.instantiate()
+	newDragItem.setItem(item)
+	dragItemNode.add_child(newDragItem)
+
+func handleEndItemDrag():
+	for item in dragItemNode.get_children():
+		item.queue_free()
 
 func _on_click_timer_timeout() -> void:
 	click = false

@@ -23,6 +23,9 @@ script = ExtResource("5_tbgi4")
 [node name="Inventory" parent="." unique_id=1084498622 instance=ExtResource("6_tefeu")]
 visible = false
 
+[node name="DragItem" type="CanvasLayer" parent="." unique_id=855486969]
+layer = 15
+
 [node name="ClickTimer" type="Timer" parent="." unique_id=1703575530]
 wait_time = 0.2
 one_shot = true

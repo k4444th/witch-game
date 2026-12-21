@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c6xlhe50csgba"]
+
+[ext_resource type="Script" uid="uid://dr67sbp40isbb" path="res://scripts/drag_item.gd" id="1_ht3we"]
+
+[node name="DragItem" type="Sprite2D" unique_id=1345677947]
+z_index = 15
+z_as_relative = false
+script = ExtResource("1_ht3we")
